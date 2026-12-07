@@ -58,20 +58,9 @@ if(WIN32)
     endif()
 endif()
 
-find_path(PROJ4_INCLUDE_DIR proj_api.h
+find_path(PROJ4_INCLUDE_DIR proj.h
     PATHS ${PROJ4_OSGEO4W_HOME}/include
     DOC "Path to PROJ.4 library include directory")
-
-if (PROJ4_INCLUDE_DIR)
-	# Extract version from proj_api.h (ex: 480)
-	file(STRINGS ${PROJ4_INCLUDE_DIR}/proj_api.h
-		PJ_VERSIONSTR
-  		REGEX "#define[ ]+PJ_VERSION[ ]+[0-9]+")
-	string(REGEX MATCH "[0-9]+" PJ_VERSIONSTR ${PJ_VERSIONSTR})	
-
-	# TODO: Should be formatted as 4.8.0?
-	set(PROJ4_VERSION ${PJ_VERSIONSTR})
-endif()
 
 set(PROJ4_NAMES ${PROJ4_NAMES} proj proj_i)
 find_library(PROJ4_LIBRARY
